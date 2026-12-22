@@ -85,7 +85,7 @@ The metrics address also serves a liveness probe at `/healthz`.
 
 | Metric | Type | Labels | Meaning |
 |--------|------|--------|---------|
-| `mcp_requests_total` | counter | `method`, `tool`, `status` | Completed JSON-RPC requests. `status` is `ok`/`error`; `tool` is the tool name for `tools/call` and `""` otherwise. |
+| `mcp_requests_total` | counter | `method`, `tool`, `status` | Completed JSON-RPC requests. `status` is `ok`/`error` (JSON-RPC protocol errors; MCP tool-level `result.isError: true` responses count as `ok`); `tool` is the tool name for `tools/call` and `""` otherwise. |
 | `mcp_request_duration_seconds` | histogram | `method`, `tool` | Request-to-response latency. `tool` is `""` outside `tools/call`. |
 | `mcp_errors_total` | counter | `method`, `code` | JSON-RPC error responses by error code. |
 | `mcp_active_requests` | gauge | `server` | In-flight requests. A persistently rising value is a stuck or looping agent. |
@@ -142,11 +142,12 @@ Issues and PRs welcome. If you're running MCP servers in production and hitting 
 ```bash
 make test          # unit tests
 make smoke         # builds, wraps the bundled fake server, asserts /metrics output
+make verify        # full local safety harness: test, race, vet, smoke, static binary, zero deps
 ```
 
 ## Who made this
 
-Built by Abu Dzar, a Site Reliability Engineer working on observability and security for the agent stack. If your team is running MCP servers or AI agents in production and wants a hand making them reliable and auditable, see [abudzar.io](https://abudzar.io).
+Built by Abu Dzar, a Site Reliability Engineer working on observability and security for the agent stack. If your team is running MCP servers or AI agents in production and wants a hand making them reliable and auditable, see [sorvard.com](https://sorvard.com).
 
 ## License
 

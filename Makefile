@@ -6,7 +6,7 @@ VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo 0.1.
 # is a published promise, not an optimization.
 GOFLAGS := -trimpath -ldflags "-s -w -X main.version=$(VERSION)"
 
-.PHONY: build test smoke fmt vet clean
+.PHONY: build test smoke verify fmt vet clean
 
 build:
 	@mkdir -p bin
@@ -17,6 +17,9 @@ test:
 
 vet:
 	go vet ./...
+
+verify:
+	./scripts/verify-safe.sh
 
 fmt:
 	gofmt -w .
